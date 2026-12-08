@@ -73,16 +73,22 @@ jobs:
           echo "Hostname: $(hostname)"
           echo "Current User: $(whoami)"
 
+      
       - name: Check Pre-Installed Software
         run: |
-          echo "Docker Version: "
-          docker --version
+          echo "Docker Version:"
+          if command -v docker >/dev/null 2>&1; then
+            docker --version
+          else
+            echo "Docker is not installed on this runner"
+          fi
 
-          echo "Python Version: "
-          python --version
+          echo "Python Version:"
+          python3 --version
 
-          echo "Node Version: "
+          echo "Node Version:"
           node --version
 
-          echo "Git Version: "
+          echo "Git Version:"
           git --version
+

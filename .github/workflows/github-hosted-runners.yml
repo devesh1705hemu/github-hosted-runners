@@ -76,7 +76,7 @@ jobs:
       - name: Check Pre-Installed Software
         run: |
           echo "Docker Version: "
-          docker --Version
+          docker --version
 
           echo "Python Version: "
           python --version

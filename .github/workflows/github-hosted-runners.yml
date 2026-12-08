@@ -1,1 +1,46 @@
+# Goal: Learn how to use Github-hosted runners to execute multiple
+# jobs on different operating systems in parallel.
+# Understand how to retrieve os name, hostname and current username on each runner.
 
+name: GitHub Hosted Runners
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+
+  ubuntu-job:
+    name: Ubuntu Runner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display Ubuntu Information
+        run: |
+          echo "OS Name: Ubuntu"
+          echo "Hostname: $(hostname)"
+          echo "Current User: $(whoami)"
+
+  windows-job:
+    name: Windows Runner
+    runs-on: windows-latest
+
+    steps:
+      - name: Display Windows Information
+        run: |
+          echo "OS Name: Windows"
+          echo "Hostname: $env:COMPUTERNAME"
+          echo "Current User: $env:USERNAME"
+
+  macos-job:
+    name: macOS Runner
+    runs-on: macos-latest
+
+    steps:
+      - name: Display macOS Information
+        run: |
+          echo "OS Name: macOS"
+          echo "Hostname: $(hostname)"
+          echo "Current User: $(whoami)"

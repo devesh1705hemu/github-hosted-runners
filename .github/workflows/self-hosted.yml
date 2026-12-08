@@ -1,0 +1,39 @@
+
+# Goal: Execute a workflow on our own EC2 machine.
+
+name: Self Hosted Runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-runner:
+    name: Test EC2 Self-Hosted Runner
+    runs-on: self-hosted
+
+    steps:
+      - name: Print Machine Information
+        run: |
+          echo "Hostname:"
+          hostname
+
+          echo "Working Directory:"
+          pwd
+
+          echo "Current User:"
+          whoami
+
+      - name: Create a File
+        run: |
+          echo "Hello from my EC2 Self-Hosted Runner!" > runner-test.txt
+          echo "File created successfully."
+
+      - name: Verify File
+        run: |
+          if [ -f runner-test.txt ]; then
+            echo "SUCCESS: File exists!"
+            cat runner-test.txt
+          else
+            echo "ERROR: File not found!"
+            exit 1
+          fi

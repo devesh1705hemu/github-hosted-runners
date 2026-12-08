@@ -22,6 +22,20 @@ jobs:
           echo "OS Name: Ubuntu"
           echo "Hostname: $(hostname)"
           echo "Current User: $(whoami)"
+      
+      - name: Check Pre-Installed Software
+        run: |
+          echo "Docker Version: "
+          docker --Version
+
+          echo "Python Version: "
+          python --version
+
+          echo "Node Version: "
+          node --version
+
+          echo "Git Version: "
+          git --version
 
   windows-job:
     name: Windows Runner
@@ -34,6 +48,20 @@ jobs:
           echo "Hostname: $env:COMPUTERNAME"
           echo "Current User: $env:USERNAME"
 
+      - name: Check Pre-Installed Software
+        run: |
+          echo "Docker Version: "
+          docker --Version
+
+          echo "Python Version: "
+          python --version
+
+          echo "Node Version: "
+          node --version
+
+          echo "Git Version: "
+          git --version
+
   macos-job:
     name: macOS Runner
     runs-on: macos-latest
@@ -44,3 +72,17 @@ jobs:
           echo "OS Name: macOS"
           echo "Hostname: $(hostname)"
           echo "Current User: $(whoami)"
+
+      - name: Check Pre-Installed Software
+        run: |
+          echo "Docker Version: "
+          docker --Version
+
+          echo "Python Version: "
+          python --version
+
+          echo "Node Version: "
+          node --version
+
+          echo "Git Version: "
+          git --version
